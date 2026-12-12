@@ -3,6 +3,7 @@ import Hero from '../components/Hero';
 import Photo from '../components/Photo';
 import Reveal from '../components/Reveal';
 import ContactForm from '../components/ContactForm';
+import ProductCarousel from '../components/ProductCarousel';
 import { SITE, PRODUCTS } from '../lib/site';
 
 const Icon = ({ d }) => (
@@ -24,7 +25,8 @@ const steps = [
 ];
 
 const eyebrow = 'mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-primary';
-const h2 = 'text-3xl font-extrabold leading-tight text-forest sm:text-4xl';
+const h2 = 'font-extrabold leading-[1.1] tracking-tight text-forest text-3xl sm:text-4xl lg:text-5xl';
+const Muted = ({ children }) => <span className="text-forest/40">{children}</span>;
 
 export default function Home() {
   const q = encodeURIComponent(SITE.address);
@@ -46,69 +48,49 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="bg-warm py-20 lg:py-28">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
-            <Reveal className="relative lg:col-span-6">
-              <div className="relative aspect-[4/5] overflow-hidden bg-sage">
-                <Photo src="/images/about-farmers.jpg" alt="Farmers working in a vegetable farm in India" />
-              </div>
-              <div className="absolute -bottom-4 -right-4 -z-10 hidden h-2/3 w-2/3 bg-sage lg:block" />
-            </Reveal>
-            <Reveal className="lg:col-span-6" delay={120}>
-              <p className={eyebrow}>About Samman</p>
-              <h2 className={h2}>Building Reliable Connections Between Farms and Businesses.</h2>
-              <p className="mt-6 text-lg leading-relaxed text-charcoal/85">Samman collaborates with marginal and large-scale farmers through contract farming agreements to ensure a consistent, year-round supply of fresh fruits and vegetables in bulk quantities.</p>
-              <p className="mt-4 text-lg leading-relaxed text-charcoal/85">By aligning cultivation with market demand and business requirements, we work towards building dependable, long-term agricultural supply partnerships.</p>
-              <a href="#contact" className="mt-8 inline-flex items-center gap-2 border-b-2 border-primary pb-1 font-semibold text-primary transition-colors hover:border-fresh hover:text-fresh">Get in Touch <span aria-hidden="true">&rarr;</span></a>
-            </Reveal>
-          </div>
-        </section>
-
-        <section id="products" className="bg-sage py-20 lg:py-28">
+        <section id="about" className="bg-warm py-16 lg:py-24">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <Reveal className="max-w-2xl">
-              <p className={eyebrow}>Our Products</p>
-              <h2 className={h2}>Fresh Produce, Sourced with Care.</h2>
-              <p className="mt-4 text-lg text-charcoal/80">Quality fruits and vegetables supplied in bulk to meet your business requirements.</p>
+            <Reveal className="grid overflow-hidden rounded-2xl bg-sage lg:grid-cols-2">
+              <div className="relative aspect-[4/3] bg-forest/10 lg:aspect-auto lg:min-h-[560px]">
+                <Photo src="/images/about-farmers.png" alt="Farmers working in a vegetable farm in India" />
+              </div>
+              <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+                <p className={eyebrow}>About Samman</p>
+                <h2 className={h2}>Building Reliable Connections <Muted>Between Farms and Businesses.</Muted></h2>
+                <p className="mt-6 text-lg leading-relaxed text-charcoal/85">Samman collaborates with marginal and large-scale farmers through contract farming agreements to ensure a consistent, year-round supply of fresh fruits and vegetables in bulk quantities.</p>
+                <p className="mt-4 text-lg leading-relaxed text-charcoal/85">By aligning cultivation with market demand and business requirements, we work towards building dependable, long-term agricultural supply partnerships.</p>
+                <a href="#contact" className="mt-8 inline-flex items-center gap-2 self-start border-b-2 border-primary pb-1 font-semibold text-primary transition-colors hover:border-fresh hover:text-fresh">Get in Touch <span aria-hidden="true">&rarr;</span></a>
+              </div>
             </Reveal>
-            <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-              {PRODUCTS.map((p, i) => (
-                <Reveal key={p.name} delay={(i % 4) * 70}>
-                  <a href="#contact" className="group block overflow-hidden bg-white shadow-sm transition-shadow hover:shadow-lg">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-forest/10">
-                      <Photo src={p.img} alt={`${p.name} supplied in bulk`} className="transition-transform duration-700 group-hover:scale-110" />
-                    </div>
-                    <div className="flex items-center justify-between border-t-2 border-transparent px-4 py-4 transition-colors group-hover:border-fresh">
-                      <h3 className="font-bold text-forest">{p.name}</h3>
-                      <span className="text-primary transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
-                    </div>
-                  </a>
-                </Reveal>
-              ))}
-              <Reveal delay={210}>
-                <a href="#contact" className="flex h-full min-h-[200px] flex-col justify-end bg-forest p-6 text-white transition-colors hover:bg-primary">
-                  <h3 className="text-xl font-bold">Need a bulk quote?</h3>
-                  <p className="mt-2 text-sm text-white/80">Tell us your requirements.</p>
-                  <span className="mt-4 font-semibold">Get a Quote &rarr;</span>
-                </a>
-              </Reveal>
-            </div>
           </div>
         </section>
 
-        <section id="contract-farming" className="bg-warm py-20 lg:py-28">
+        <section id="products" className="bg-warm py-16 lg:py-24">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <Reveal className="mx-auto max-w-3xl text-center">
+              <p className={eyebrow}>Our Products</p>
+              <h2 className={h2}>Fresh Produce, <Muted>Sourced with Care.</Muted></h2>
+              <p className="mt-5 text-lg text-charcoal/80">Quality fruits and vegetables supplied in bulk to meet your business requirements.</p>
+            </Reveal>
+            <Reveal className="mt-12" delay={100}>
+              <ProductCarousel products={PRODUCTS} />
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="contract-farming" className="bg-sage py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <Reveal className="max-w-2xl">
               <p className={eyebrow}>Contract Farming</p>
-              <h2 className={h2}>How Our Contract Farming Works</h2>
+              <h2 className={h2}>How Our <Muted>Contract Farming Works</Muted></h2>
             </Reveal>
-            <ol className="relative mt-14 ml-4 border-l-2 border-fresh/50 lg:ml-0 lg:grid lg:grid-cols-4 lg:gap-8 lg:border-l-0 lg:border-t-2 lg:pt-10">
+            <ol className="relative mt-14 ml-4 border-l-2 border-fresh/60 lg:ml-0 lg:grid lg:grid-cols-4 lg:gap-8 lg:border-l-0 lg:border-t-2 lg:pt-10">
               {steps.map(([t, d], i) => (
                 <li key={t} className="relative pb-12 pl-8 last:pb-0 lg:pb-0 lg:pl-0">
-                  <span className="absolute -left-[21px] top-0 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-white ring-4 ring-warm lg:-top-[61px] lg:left-0">0{i + 1}</span>
+                  <span className="absolute -left-[21px] top-0 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-white ring-4 ring-sage lg:-top-[61px] lg:left-0">0{i + 1}</span>
                   <Reveal delay={i * 100}>
-                    <div className="relative mb-5 aspect-[16/10] overflow-hidden bg-sage">
-                      <Photo src={`/images/process/step-${i + 1}.jpg`} alt={t} />
+                    <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-xl bg-forest/10">
+                      <Photo src={`/images/process/step-${i + 1}.png`} alt={t} />
                     </div>
                     <p className="text-xs font-semibold uppercase tracking-widest text-primary">Step 0{i + 1}</p>
                     <h3 className="mt-1 text-xl font-bold text-forest">{t}</h3>
@@ -120,39 +102,39 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="relative overflow-hidden bg-forest py-28 lg:py-40">
-          <Photo src="/images/farm-to-business.jpg" alt="Harvested fresh produce from the farm" />
-          <div className="absolute inset-0 bg-forest/70" />
+        <section className="relative overflow-hidden bg-forest py-32 lg:py-44">
+          <Photo src="/images/farm-to-business.png" alt="Harvested fresh produce from the farm" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/65" />
           <Reveal className="relative mx-auto max-w-4xl px-5 text-center">
-            <h2 className="text-4xl font-extrabold text-white sm:text-5xl">From Our Farms to Your Business.</h2>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">Bringing farmers and businesses together through reliable agricultural sourcing and long-term supply partnerships.</p>
-            <a href="#contact" className="mt-10 inline-block rounded-md bg-primary px-8 py-3.5 font-semibold text-white transition-colors hover:bg-fresh">Get a Quote</a>
+            <h2 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">From Our Farms to Your Business.</h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/90">Bringing farmers and businesses together through reliable agricultural sourcing and long-term supply partnerships.</p>
+            <a href="#contact" className="mt-10 inline-block rounded-md bg-fresh px-8 py-3.5 font-semibold text-forest transition-colors hover:bg-white">Get a Quote</a>
           </Reveal>
         </section>
 
-        <section id="contact" className="bg-sage py-20 lg:py-28">
+        <section id="contact" className="bg-warm py-20 lg:py-28">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
             <Reveal className="lg:col-span-5">
               <p className={eyebrow}>Contact</p>
-              <h2 className={h2}>Let&apos;s Build a Reliable Supply Partnership.</h2>
+              <h2 className={h2}>Let&apos;s Build a Reliable <Muted>Supply Partnership.</Muted></h2>
               <p className="mt-5 text-lg leading-relaxed text-charcoal/85">Looking for a dependable bulk supplier of fresh fruits and vegetables? Tell us your requirements and our team will get in touch.</p>
               <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-charcoal/60">Email</p>
               <a href={`mailto:${SITE.email}`} className="text-lg font-semibold text-primary underline-offset-4 hover:underline">{SITE.email}</a>
             </Reveal>
-            <Reveal className="bg-white p-6 shadow-sm sm:p-8 lg:col-span-7" delay={100}>
+            <Reveal className="rounded-2xl bg-sage p-6 sm:p-8 lg:col-span-7" delay={100}>
               <ContactForm />
             </Reveal>
           </div>
         </section>
 
-        <section id="location" className="bg-warm py-20 lg:py-24">
+        <section id="location" className="bg-warm pb-20 lg:pb-24">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <Reveal>
               <p className={eyebrow}>Location</p>
               <h2 className={h2}>Find Us</h2>
             </Reveal>
-            <Reveal className="mt-10 grid gap-0 overflow-hidden border border-sage lg:grid-cols-3">
-              <div className="flex flex-col justify-center bg-white p-8">
+            <Reveal className="mt-10 grid gap-0 overflow-hidden rounded-2xl border border-sage lg:grid-cols-3">
+              <div className="flex flex-col justify-center bg-sage p-8">
                 <h3 className="font-bold text-forest">Samman Enterprises</h3>
                 <p className="mt-3 leading-relaxed text-charcoal/80">{SITE.address || 'Business address to be added before publishing.'}</p>
                 {SITE.address && (
@@ -173,7 +155,7 @@ export default function Home() {
 
       <footer className="bg-forest text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          <div className="lg:col-span-1">
+          <div>
             <p className="font-heading text-xl font-extrabold">Samman Enterprises</p>
             <p className="mt-4 text-sm leading-relaxed text-white/75">Reputed suppliers of fresh fruits and vegetables, sourced directly from farms through contract farming agreements.</p>
           </div>
