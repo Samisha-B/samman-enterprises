@@ -8,31 +8,28 @@ const esc = (s = '') =>
 
 export async function POST(req) {
   try {
-    const { name, company, email, phone, message, website } = await req.json();
+    const b = await req.json();
+    if (b.website) return NextResponse.json({ ok: true });
 
-    if (website) return NextResponse.json({ ok: true });
-    if (!name || !email || !message || !/^\S+@\S+\.\S+$/.test(email)) {
-      return NextResponse.json({ error: 'Please fill name, a valid email and message.' }, { status: 400 });
+    const required = ['name', 'company', 'email', 'phone', 'products', 'location'];
+    if (required.some((k) => !String(b[k] || '').trim()) || !/^\S+@\S+\.\S+$/.test(b.email)) {
+      return NextResponse.json({ error: 'Please complete all required fields with a valid email.' }, { status: 400 });
     }
-    if (!process.env.RESEND_API_KEY) {
-      return NextResponse.json({ error: 'Email service not configured.' }, { status: 500 });
+    if (!process.env.RESEND_API_KEY || !process.env.CONTACT_TO_EMAIL) {
+      return NextResponse.json({ error: 'Enquiry service is not configured yet. Please email us directly.' }, { status: 500 });
     }
 
     const resend = new Resend(process.env.RESEND_API_KEY);
+    const row = (k, v) => `<p><b>${k}:</b> ${esc(v || '-')}</p>`;
     const { error } = await resend.emails.send({
       from: process.env.CONTACT_FROM_EMAIL || 'Samman Enterprises <onboarding@resend.dev>',
-      to: [process.env.CONTACT_TO_EMAIL || 'enterprisessamman@gmail.com'],
-      replyTo: email,
-      subject: `New enquiry from ${name}${company ? ' (' + company + ')' : ''}`,
-      html: `<h2>New website enquiry</h2>
-<p><b>Name:</b> ${esc(name)}</p>
-<p><b>Company:</b> ${esc(company)}</p>
-<p><b>Email:</b> ${esc(email)}</p>
-<p><b>Phone:</b> ${esc(phone)}</p>
-<p><b>Message:</b><br/>${esc(message).replace(/\n/g, '<br/>')}</p>`,
+      to: [process.env.CONTACT_TO_EMAIL],
+      replyTo: b.email,
+      subject: `New enquiry: ${b.company} (${b.name})`,
+      html: `<h2>New website enquiry</h2>${row('Name', b.name)}${row('Company', b.company)}${row('Email', b.email)}${row('Phone', b.phone)}${row('Products required', b.products)}${row('Approx. quantity', b.quantity)}${row('Delivery location', b.location)}<p><b>Additional requirements:</b><br/>${esc(b.message || '-').replace(/\n/g, '<br/>')}</p>`,
     });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (error) return NextResponse.json({ error: 'Could not send your enquiry. Please email us directly.' }, { status: 502 });
     return NextResponse.json({ ok: true });
   } catch (e) {
     return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });

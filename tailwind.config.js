@@ -1,5 +1,20 @@
 module.exports = {
   content: ['./app/**/*.{js,jsx}', './components/**/*.{js,jsx}'],
-  theme: { extend: { colors: { leaf: { 50: '#f0f9f1', 100: '#dcf0df', 600: '#2f8f46', 700: '#237238', 900: '#123d1e' } } } },
+  theme: {
+    extend: {
+      colors: {
+        forest: '#103F27',
+        primary: '#237A43',
+        fresh: '#64A747',
+        sage: '#EDF5EC',
+        warm: '#FAFCF8',
+        charcoal: '#26332B',
+      },
+      fontFamily: {
+        heading: ['var(--font-heading)', 'system-ui', 'sans-serif'],
+        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
   plugins: [],
 };
