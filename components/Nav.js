@@ -40,10 +40,10 @@ export default function Nav() {
           {logoOk ? (
             <>
               <img
-                src="/logo.png"
+                src="/images/logo.png"
                 alt="Samman logo"
                 onError={() => setLogoOk(false)}
-                className={`w-auto rounded-xl bg-[#FBF5EA] object-contain transition-all duration-300 ${scrolled ? 'h-10' : 'h-12'}`}
+                className={`w-auto object-contain transition-all duration-300 ${scrolled ? 'h-11' : 'h-14'} ${dark ? '' : 'brightness-0 invert'}`}
               />
               <span className="hidden sm:inline">Enterprises</span>
             </>
