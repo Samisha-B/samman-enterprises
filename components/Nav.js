@@ -38,21 +38,17 @@ export default function Nav() {
       <nav className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-3 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 sm:px-5 ${scrolled ? 'h-14' : 'h-16'} ${glass}`}>
         <a href="#home" aria-label="Samman Enterprises home" className={`flex items-center gap-2 font-heading text-base font-extrabold tracking-tight sm:text-lg ${dark ? 'text-forest' : 'text-white'}`}>
           {logoOk ? (
-            <>
-              <img
-                src="/images/logo.png"
-                alt="Samman logo"
-                onError={() => setLogoOk(false)}
-                className={`w-auto object-contain transition-all duration-300 ${scrolled ? 'h-11' : 'h-14'} ${dark ? '' : 'brightness-0 invert'}`}
-              />
-              <span className="hidden sm:inline">Enterprises</span>
-            </>
+            <img
+              src="/images/logo.png"
+              alt=""
+              onError={() => setLogoOk(false)}
+              className={`w-auto object-contain transition-all duration-300 ${scrolled ? 'h-11' : 'h-14'} ${dark ? '' : 'brightness-0 invert'}`}
+            />
           ) : (
-            <>
-              <span className={dark ? 'text-primary' : 'text-fresh'}><Leaf /></span>
-              Samman Enterprises
-            </>
+            <span className={dark ? 'text-primary' : 'text-fresh'}><Leaf /></span>
           )}
+          <span className="hidden sm:inline">Samman Enterprises</span>
+          <span className="sm:hidden">Samman</span>
         </a>
         <div className="hidden items-center gap-7 lg:flex">
           {links.map(([l, h]) => (
