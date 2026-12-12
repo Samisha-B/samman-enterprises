@@ -8,6 +8,7 @@ export const metadata = {
   title: 'Samman Enterprises | Contract Farming & Bulk Fresh Produce Supplier',
   description:
     'Reputed supplier of fresh fruits and vegetables, sourced directly from farms through long-term contract farming. Supplier to quick-commerce delivery platforms.',
+  icons: { icon: '/logo.png', apple: '/logo.png' },
 };
 
 export const viewport = { width: 'device-width', initialScale: 1 };
